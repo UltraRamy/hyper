@@ -34,16 +34,16 @@ jobs:
           path: ./pr_num.txt
       - name: List images
         run: ls -al
-      - name: Upload images to imgur
-        id: upload_screenshots
-        uses: devicons/public-upload-to-imgur@v2.2.2
-        with:
-          path: ./*.png
-          client_id: ${{ secrets.IMGUR_CLIENT_ID }}
+      # PoC simplification note: the real workflow uploads the e2e
+      # screenshots to imgur here (needs IMGUR_CLIENT_ID, a real secret we
+      # don't have on this fork) then embeds the resulting markdown. That
+      # step is unrelated to the security gap being tested (which target
+      # issue/PR the comment gets posted to) so it's skipped; IMG_MARKDOWN
+      # is hardcoded instead.
       - name: Comment on the PR
         uses: jungwinter/comment@v1
         env:
-          IMG_MARKDOWN: ${{ join(fromJSON(steps.upload_screenshots.outputs.markdown_urls), '') }}
+          IMG_MARKDOWN: "[PoC: this would normally be an imgur-hosted screenshot]"
           MESSAGE: |
             Hi there,
             Thank you for contributing to Hyper!
